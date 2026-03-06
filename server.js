@@ -162,6 +162,15 @@ app.post('/api/customers/:id/transaction', authenticate, (req, res) => {
             });
     });
 });
+app.delete('/api/customers/:id/clear', authenticate, (req, res) => {
+    db.serialize(() => {
+        db.run(`UPDATE customers SET total_credit = 0 WHERE id = ?`, [req.params.id]);
+        db.run(`DELETE FROM credit_transactions WHERE customer_id = ?`, [req.params.id], function (err) {
+            if (err) return res.status(500).json({ error: err.message });
+            res.json({ success: true });
+        });
+    });
+});
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);

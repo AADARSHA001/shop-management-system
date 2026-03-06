@@ -234,6 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <td>
                         <button class="btn-success" onclick="addCreditTransaction(${c.id}, 'payment')">Receive Payment</button>
                         <button class="btn-danger" onclick="addCreditTransaction(${c.id}, 'credit')">Add Credit</button>
+                        <button class="btn-danger" style="background:#6B7280; margin-left:0.5rem;" onclick="clearCredit(${c.id})">Clear</button>
                     </td>
                 </tr>
             `;
@@ -252,6 +253,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         loadCredit();
     });
+
+    window.clearCredit = async (id) => {
+        if (confirm('Are you sure you want to clear all credit and items for this customer?')) {
+            await fetch(`/api/customers/${id}/clear`, { method: 'DELETE' });
+            loadCredit();
+        }
+    };
 
     // --- TRANSACTION MODAL LOGIC ---
     const transModal = document.getElementById('transaction-modal');
